@@ -1,0 +1,10 @@
+{
+  "nombre": "logs",
+  "version": "0.1.0",
+  "descripcion": "Logs y avisos",
+  "servicios": [
+    "apache",
+    "openldap"
+  ],
+  "dependencias": []
+}

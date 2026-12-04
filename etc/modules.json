@@ -1,0 +1,17 @@
+{
+  "servidores": [],
+  "modulos": {
+    "logs": {
+      "activo": false,
+      "config": {}
+    },
+    "config": {
+      "activo": false,
+      "config": {}
+    },
+    "automation": {
+      "activo": false,
+      "config": {}
+    }
+  }
+}

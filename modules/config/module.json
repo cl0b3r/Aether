@@ -1,0 +1,11 @@
+{
+  "nombre": "config",
+  "version": "0.1.0",
+  "descripcion": "Configuración centralizada",
+  "servicios": [
+    "apache",
+    "openldap",
+    "openvpn"
+  ],
+  "dependencias": []
+}

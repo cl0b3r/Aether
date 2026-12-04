@@ -1,0 +1,3 @@
+#!/usr/bin/env python3
+# Punto de entrada de la CLI: /usr/local/bin/aether apunta aquí.
+# TODO: añadir /opt/aether a sys.path y llamar a cli.main.

@@ -1,0 +1,6 @@
+# Los scripts y el código se ejecutan en Linux: forzar finales de línea LF
+*.sh   text eol=lf
+*.py   text eol=lf
+*.json text eol=lf
+*.conf text eol=lf
+bin/aether text eol=lf

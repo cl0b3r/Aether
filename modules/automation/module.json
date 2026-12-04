@@ -1,0 +1,12 @@
+{
+  "nombre": "automation",
+  "version": "0.1.0",
+  "descripcion": "Automatización de usuarios LDAP y OpenVPN",
+  "servicios": [
+    "openldap",
+    "openvpn"
+  ],
+  "dependencias": [
+    "config"
+  ]
+}
