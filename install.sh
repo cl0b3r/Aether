@@ -21,7 +21,7 @@ cp -r bin core cli agent modules scripts /opt/aether/
 chmod +x /opt/aether/bin/aether
 ln -sf /opt/aether/bin/aether /usr/local/bin/aether
 
-# Configuración (cp -n: no pisa la que ya exista)
+# Configuración
 mkdir -p /etc/aether
 cp etc/aether.conf /etc/aether/
 cp etc/agents.json /etc/aether/
