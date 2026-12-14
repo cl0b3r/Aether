@@ -7,7 +7,7 @@ Documento para el equipo. Explica qué hace cada directorio y archivo del núcle
 
 > **Estado:** diseño preliminar. Los puntos marcados como **[Pendiente]** aún no están decididos y se listan al final.
 
-**Cambios respecto a la v3:** `modules.json` pasa a `/etc/aether/`; se decide dónde va la configuración de los módulos; se definen las dependencias entre módulos.
+**Cambios respecto a la v3:** `agents.json` pasa a `/etc/aether/`; se decide dónde va la configuración de los módulos; se definen las dependencias entre módulos.
 
 ---
 
@@ -73,7 +73,7 @@ Regla de oro: **nadie modifica un servicio directamente. Todo pasa por el núcle
 /usr/local/bin/aether  →  /opt/aether/bin/aether
 /etc/aether/
 ├── aether.conf
-└── modules.json
+└── agents.json
 /run/aether/aether.sock
 /var/log/aether/
 ```
@@ -107,7 +107,7 @@ Lógica central de Aether.
 |---|---|
 | `registry.py` | Descubre los módulos disponibles en `modules/`, lee su `module.json` y comprueba sus dependencias. |
 | `lifecycle.py` | Ejecuta las acciones de activar, desactivar y consultar el estado de un módulo. |
-| `config.py` | Lee y escribe `/etc/aether/modules.json`. Valida la configuración **antes** de aplicarla. |
+| `config.py` | Lee y escribe `/etc/aether/agents.json`. Valida la configuración **antes** de aplicarla. |
 | `log.py` | Registro propio del núcleo (qué ha hecho y qué errores han ocurrido). |
 
 ### `cli/` · La herramienta de administración
@@ -130,7 +130,7 @@ Es el **daemon cliente** que se instala en cada servidor externo. Se conecta al 
 
 ### `modules/` · El código de los módulos
 
-Aquí vive **solo el código** de cada módulo. Su configuración y su estado (activo o no) **no están aquí**, sino en `/etc/aether/modules.json`.
+Aquí vive **solo el código** de cada módulo. Su configuración y su estado (activo o no) **no están aquí**, sino en `/etc/aether/agents.json`.
 
 | Módulo | Función |
 |---|---|
@@ -153,7 +153,7 @@ Scripts que actúan directamente sobre Apache, OpenLDAP y OpenVPN. Los módulos 
 ### `aether.conf`
 Configuración del propio núcleo (no de los módulos).
 
-### `modules.json`
+### `agents.json`
 Archivo central de Aether. Tiene **dos secciones** separadas:
 
 **Sección `servidores`:** los servidores externos conectados. Cada entrada lleva:
@@ -210,7 +210,7 @@ Orden lógico de activación: `config` → `automation`; `logs` en cualquier mom
 | `/run/aether/aether.sock` | **Socket UNIX local.** Es la puerta por la que la CLI habla con el demonio dentro de la misma máquina. Se crea al arrancar el demonio y desaparece al reiniciar. Solo los usuarios del grupo `aether` deberían poder usarlo. |
 | `/var/log/aether/` | Registros generados por el núcleo. |
 
-Nota: no existe `/var/lib/aether/`. El estado de los módulos vive en `/etc/aether/modules.json`.
+Nota: no existe `/var/lib/aether/`. El estado de los módulos vive en `/etc/aether/agents.json`.
 
 ---
 
@@ -223,7 +223,7 @@ Ejemplo: `aether module enable automation`
 3. El demonio valida el mensaje (`protocol.py`).
 4. `registry.py` comprueba que el módulo existe y que sus dependencias (`config`) están activas.
 5. `lifecycle.py` activa el módulo, que ejecuta su script de bash.
-6. `config.py` marca el módulo como activo en `/etc/aether/modules.json`.
+6. `config.py` marca el módulo como activo en `/etc/aether/agents.json`.
 7. El demonio responde y la CLI muestra el resultado.
 
 ---
@@ -243,8 +243,8 @@ Ejemplo: `aether module enable automation`
 
 | Decisión | Resultado |
 |---|---|
-| Ubicación de `modules.json` | `/etc/aether/modules.json` |
-| Configuración de los módulos | Dentro de `modules.json`, en la sección `modulos`, separada de la lista de servidores |
+| Ubicación de `agents.json` | `/etc/aether/agents.json` |
+| Configuración de los módulos | Dentro de `agents.json`, en la sección `modulos`, separada de la lista de servidores |
 | Dependencias entre módulos | `logs` y `config` independientes; `automation` depende de `config` |
 | Formato de la ficha de cada módulo | `module.json` (en lugar de YAML, para no depender de una librería externa) |
 
@@ -253,7 +253,7 @@ Ejemplo: `aether module enable automation`
 ## 10. Decisiones pendientes
 
 1. **[Pendiente] Conexión de los agentes.** El socket UNIX solo sirve dentro de la misma máquina. Para que los agentes externos se conecten, el demonio necesita además una escucha por red (propuesta: TCP con TLS). Falta confirmarlo.
-2. **[Pendiente] Quién inicia la conexión.** Falta decidir si la `ip` y el `puerto` de `modules.json` son los del agente (para reconocerlo) o los del núcleo al que debe conectarse.
+2. **[Pendiente] Quién inicia la conexión.** Falta decidir si la `ip` y el `puerto` de `agents.json` son los del agente (para reconocerlo) o los del núcleo al que debe conectarse.
 3. **[Pendiente] Significado de «servidor».** Decidir si cada entrada es un servidor completo con varios servicios o un servicio concreto.
 4. **[Pendiente] Protección de las claves.** Guardar claves en texto plano es un riesgo. Alternativas: permisos estrictos (`600`), guardar solo un hash o usar certificados (la PKI ya está en el MVP).
 5. **[Pendiente] Ubicación de `protocol.py`.** La CLI, el núcleo y el agente deben compartir el mismo archivo. Propuesta: moverlo a una carpeta común, como `/opt/aether/common/`.

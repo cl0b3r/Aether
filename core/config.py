@@ -1,4 +1,4 @@
-"""Lee y escribe /etc/aether/modules.json (escritura en temporal + os.replace). Valida antes de aplicar.
+"""Lee y escribe /etc/aether/agents.json (escritura en temporal + os.replace). Valida antes de aplicar.
 
 TODO: implementar.
 """
